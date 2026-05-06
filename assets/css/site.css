@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --bg: #090604;
   --bg-soft: #140b07;
   --brown: #4b1c0c;
@@ -377,6 +377,7 @@ h3 {
   gap: 14px;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
   margin-top: 34px;
 }
 .menu-category {
@@ -632,3 +633,4 @@ html[lang="en"] [data-lang="nl"] { display: none !important; }
     transform: none;
   }
 }
+
