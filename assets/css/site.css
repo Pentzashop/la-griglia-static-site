@@ -85,33 +85,129 @@ img { max-width: 100%; display: block; }
   align-items: center;
   gap: 10px;
 }
-.header-social,
-.social-links {
+
+.header-social {
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
-.header-social a,
-.social-links a {
+
+/* Header social icons: compact icon-only circles */
+.header-social a {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
   text-decoration: none;
-  color: rgba(255,255,255,.82);
-  border: 1px solid rgba(216,181,106,.26);
-  background: rgba(255,255,255,.045);
+  color: #ffffff;
+  border: 1px solid rgba(216, 181, 106, 0.38);
+  background: rgba(255, 255, 255, 0.045);
   border-radius: 999px;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 1px;
+
   line-height: 1;
-  padding: 10px 11px;
-  transition: transform .22s ease, border-color .22s ease, color .22s ease, background .22s ease;
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    background 0.22s ease;
 }
-.header-social a:hover,
-.social-links a:hover {
+
+.header-social a svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+  fill: currentColor;
+}
+
+.header-social a svg path {
+  fill: currentColor;
+}
+
+.header-social a:hover {
   color: #160a05;
   background: var(--gold);
   border-color: var(--gold);
   transform: translateY(-2px);
 }
+
+/* Footer social links: visible logo + readable text */
+.social-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.2;
+
+  transition:
+    transform 0.22s ease,
+    color 0.22s ease;
+}
+
+.social-links .social-icon {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(216, 181, 106, 0.42);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  flex: 0 0 28px;
+}
+
+.social-links .social-icon svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+  fill: #ffffff;
+}
+
+.social-links .social-icon svg path {
+  fill: #ffffff;
+}
+
+.social-links a:hover {
+  color: var(--gold);
+  background: transparent;
+  transform: translateX(3px);
+}
+
+.social-links a:hover .social-icon {
+  border-color: var(--gold);
+}
+
+.social-links a:hover .social-icon svg,
+.social-links a:hover .social-icon svg path {
+  fill: var(--gold);
+}
+
+
+
+
 .header-lang-switch {
   display: inline-flex;
   align-items: center;
