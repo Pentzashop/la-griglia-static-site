@@ -9,33 +9,7 @@
   <script defer data-domain="la-griglia.nl" src="https://plausible.io/js/script.js"></script>
 </head>
 <body>
-<header class="site-header">
-  <div class="nav-wrap">
-    <a href="/" class="brand-link" aria-label="La Griglia Home">
-      <img src="/assets/brand/logo.svg" class="brand-mark" alt="La Griglia logo" />
-      <img src="/assets/brand/logotype.svg" class="brand-type" alt="La Griglia" />
-    </a>
-    <button class="mobile-menu-btn" data-mobile-menu type="button">Menu</button>
-    <nav class="nav" data-nav>
-      <a href="/"><span data-lang="nl">Home</span><span data-lang="en">Home</span></a>
-      <a href="/menu/"><span data-lang="nl">Menu</span><span data-lang="en">Menu</span></a>
-      <a href="/over-ons/"><span data-lang="nl">Over ons</span><span data-lang="en">About</span></a>
-      <a href="/contact/"><span data-lang="nl">Contact</span><span data-lang="en">Contact</span></a>
-      <a href="/reserveren/" class="nav-cta plausible-event-name=Reserveer+Header"><span data-lang="nl">Reserveer nu</span><span data-lang="en">Book now</span></a>
-
-    </nav>
-    <div class="header-tools">
-      <div class="header-social" aria-label="Social media">
-        <a href="https://www.facebook.com/people/La-Griglia/61556588164795/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB</a>
-        <a href="https://www.instagram.com/lagriglia.mechelen/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
-      </div>
-      <div class="header-lang-switch">
-        <button data-lang-btn="nl" aria-label="Nederlands" type="button">NL</button>
-        <button data-lang-btn="en" aria-label="English" type="button">EN</button>
-      </div>
-    </div>
-  </div>
-</header>
+<div id="site-header"></div>
 <main>
   <section class="menu-hero">
     <div class="page-title reveal">
@@ -48,33 +22,8 @@
   </section>
   <section class="section"><div class="container menu-layout"><section class="menu-category menu-card reveal"><h2><span data-lang="nl">Warme lunch</span><span data-lang="en">Warm lunch</span></h2><div class="menu-list"><div class="menu-item"><div><div class="item-name">Uitsmijter ham en kaas </div></div><div class="item-price">€13</div></div><div class="menu-item"><div><div class="item-name">Omelet La Griglia </div><div class="item-desc"><span data-lang="nl">champignons - paprika - rode ui - ham en kaas</span><span data-lang="en">mushrooms - bell pepper - red onion - ham and cheese</span></div></div><div class="item-price">€14</div></div><div class="menu-item"><div><div class="item-name">Omelet Scampi </div></div><div class="item-price">€16</div></div><div class="menu-item"><div><div class="item-name">Kipsaté v/d grill </div></div><div class="item-price">€22</div></div><div class="menu-item"><div><div class="item-name">Tosti ham of kaas </div></div><div class="item-price">€10</div></div><div class="menu-item"><div><div class="item-name">Tosti ham en kaas </div></div><div class="item-price">€12</div></div><div class="menu-item"><div><div class="item-name">Tosti hawai </div></div><div class="item-price">€12</div></div><div class="menu-item"><div><div class="item-name">Twee kroketten met brood </div></div><div class="item-price">€11</div></div><div class="menu-item"><div><div class="item-name">Broodje Pikante Kip </div></div><div class="item-price">€14</div></div><div class="menu-item"><div><div class="item-name">Broodje Ossenhaaspuntjes </div><div class="item-desc"><span data-lang="nl">in truffelsaus</span><span data-lang="en">in truffle sauce</span></div></div><div class="item-price">€16</div></div></div></section><section class="menu-category menu-card reveal"><h2><span data-lang="nl">Koude lunch</span><span data-lang="en">Cold lunch</span></h2><div class="menu-list"><div class="menu-item"><div><div class="item-name">Broodje Gezond </div></div><div class="item-price">€13</div></div><div class="menu-item"><div><div class="item-name">Broodje Carpaccio </div></div><div class="item-price">€18</div></div><div class="menu-item"><div><div class="item-name">Broodje Tonijnsalade </div></div><div class="item-price">€14</div></div><div class="menu-item"><div><div class="item-name">Broodje Caprese 🌿</div></div><div class="item-price">€13</div></div></div></section><section class="menu-category menu-card reveal"><h2><span data-lang="nl">Focaccia</span><span data-lang="en">Focaccia</span></h2><div class="menu-list"><div class="menu-item"><div><div class="item-name">Focaccia La Griglia </div><div class="item-desc"><span data-lang="nl">ham - kaas en kipfilet</span><span data-lang="en">ham - cheese and chicken fillet</span></div></div><div class="item-price">€16.50</div></div><div class="menu-item"><div><div class="item-name">Focaccia Caprese 🌿</div></div><div class="item-price">€14</div></div><div class="menu-item"><div><div class="item-name">Focaccia Brie 🌿</div><div class="item-desc"><span data-lang="nl">brie - walnoten en honing</span><span data-lang="en">brie - walnuts and honey</span></div></div><div class="item-price">€14</div></div><div class="menu-item"><div><div class="item-name">Focaccia Pikante Kip </div></div><div class="item-price">€16</div></div></div></section><section class="menu-category menu-card reveal"><h2><span data-lang="nl">Pasta&rsquo;s</span><span data-lang="en">Pasta</span></h2><div class="menu-list"><div class="menu-item"><div><div class="item-name">Pasta Scampi </div></div><div class="item-price">€24</div></div><div class="menu-item"><div><div class="item-name">Pasta Zalm </div><div class="item-desc"><span data-lang="nl">met spinazieroomsaus</span><span data-lang="en">with spinach cream sauce</span></div></div><div class="item-price">€24</div></div><div class="menu-item"><div><div class="item-name">Pasta Beef </div><div class="item-desc"><span data-lang="nl">met truffelbotersaus</span><span data-lang="en">with truffle butter sauce</span></div></div><div class="item-price">€25</div></div><div class="menu-item"><div><div class="item-name">Pasta Arrabiata 🌿 🌶️</div><div class="item-desc"><span data-lang="nl">pikante tomatensaus en verse groenten</span><span data-lang="en">spicy tomato sauce and fresh vegetables</span></div></div><div class="item-price">€21</div></div><div class="menu-item"><div><div class="item-name">Ravioli Caprese 🌿</div><div class="item-desc"><span data-lang="nl">met tomaat - mozzarella en spinazieroomsaus</span><span data-lang="en">with tomato - mozzarella and spinach cream sauce</span></div></div><div class="item-price">€22</div></div><div class="menu-item"><div><div class="item-name">Pasta Kip </div><div class="item-desc"><span data-lang="nl">met tomatensaus en groenten</span><span data-lang="en">with tomato sauce and vegetables</span></div></div><div class="item-price">€23</div></div><div class="menu-item"><div><div class="item-name">Lasagna </div><div class="item-desc"><span data-lang="nl">met rundergehakt - tomatensaus en kaas</span><span data-lang="en">with minced beef - tomato sauce and cheese</span></div></div><div class="item-price">€20</div></div></div></section><section class="menu-category menu-card reveal"><h2><span data-lang="nl">Warme dranken</span><span data-lang="en">Hot drinks</span></h2><div class="menu-list"><div class="menu-item"><div><div class="item-name">Koffie </div></div><div class="item-price">€3.20</div></div><div class="menu-item"><div><div class="item-name">Espresso </div></div><div class="item-price">€3.10</div></div><div class="menu-item"><div><div class="item-name">Cappuccino </div></div><div class="item-price">€3.75</div></div><div class="menu-item"><div><div class="item-name">Latte Machiato </div></div><div class="item-price">€4.95</div></div><div class="menu-item"><div><div class="item-name">Koffie verkeerd </div></div><div class="item-price">€4.95</div></div><div class="menu-item"><div><div class="item-name">Thee </div></div><div class="item-price">€3</div></div><div class="menu-item"><div><div class="item-name">Verse munt thee / Gember thee </div></div><div class="item-price">€4</div></div><div class="menu-item"><div><div class="item-name">Dubbele Espresso </div></div><div class="item-price">€5.10</div></div><div class="menu-item"><div><div class="item-name">Flat white </div></div><div class="item-price">€4.95</div></div><div class="menu-item"><div><div class="item-name">Limburgse vlaai </div></div><div class="item-price">€4,95</div></div></div></section><section class="menu-category menu-card reveal"><h2><span data-lang="nl">Frisdranken & borrelhapjes</span><span data-lang="en">Soft drinks & bites</span></h2><div class="menu-list"><div class="menu-item"><div><div class="item-name">Spa blauw / Spa rood </div></div><div class="item-price">€2.95</div></div><div class="menu-item"><div><div class="item-name">Pepsi / Pepsi Max </div></div><div class="item-price">€3.10</div></div><div class="menu-item"><div><div class="item-name">Ice tea </div></div><div class="item-price">€3.50</div></div><div class="menu-item"><div><div class="item-name">Ice tea green </div></div><div class="item-price">€3.50</div></div><div class="menu-item"><div><div class="item-name">Sisi </div></div><div class="item-price">€3.20</div></div><div class="menu-item"><div><div class="item-name">Ginger Ale </div></div><div class="item-price">€3.20</div></div><div class="menu-item"><div><div class="item-name">Tonic </div></div><div class="item-price">€3.20</div></div><div class="menu-item"><div><div class="item-name">Bitter Lemon </div></div><div class="item-price">€3.20</div></div><div class="menu-item"><div><div class="item-name">Cassis </div></div><div class="item-price">€3.20</div></div><div class="menu-item"><div><div class="item-name">Fristi </div></div><div class="item-price">€2.90</div></div><div class="menu-item"><div><div class="item-name">Chocomel </div></div><div class="item-price">€2.90</div></div><div class="menu-item"><div><div class="item-name">Spa Blauw / Spa rood 0,75 L </div></div><div class="item-price">€8</div></div><div class="menu-item"><div><div class="item-name">7up </div></div><div class="item-price">€3</div></div><div class="menu-item"><div><div class="item-name">Appelsap </div></div><div class="item-price">€3</div></div><div class="menu-item"><div><div class="item-name">Sinaasappelsap </div></div><div class="item-price">€3</div></div><div class="menu-item"><div><div class="item-name">Bitterballen </div></div><div class="item-price">€10</div></div><div class="menu-item"><div><div class="item-name">Partysnacks </div></div><div class="item-price">€10</div></div><div class="menu-item"><div><div class="item-name">Kaasplankje 🌿</div></div><div class="item-price">€18</div></div></div></section></div></section>
 </main>
-<footer class="footer">
-  <div class="footer-grid">
-    <div>
-      <div class="footer-title"><span data-lang="nl">La Griglia</span><span data-lang="en">La Griglia</span></div>
-      <p class="text" data-lang="nl">Modern Mediterraans steakhouse in Mechelen. Vuur, smaak en gastvrijheid.</p>
-      <p class="text" data-lang="en">Modern Mediterranean steakhouse in Mechelen. Fire, flavour and hospitality.</p>
-    </div>
-    <div>
-      <div class="footer-title"><span data-lang="nl">Openingstijden</span><span data-lang="en">Opening hours</span></div>
-      <p class="text" data-lang="nl">Lunch: di t/m zo 12:00 - 16:00<br>Diner: di t/m zo 17:00 - 22:00</p>
-      <p class="text" data-lang="en">Lunch: Tue to Sun 12:00 - 16:00<br>Dinner: Tue to Sun 17:00 - 22:00</p>
-    </div>
-    <div>
-      <div class="footer-title"><span data-lang="nl">Contact</span><span data-lang="en">Contact</span></div>
-      <p class="text">Hoofdstraat 40<br>6281 BD Mechelen<br><a href="tel:+31433272050">043 327 20 50</a></p>
-      <p><a href="/privacy-policy-2/" data-lang="nl">Privacybeleid</a><a href="/privacy-policy-2/" data-lang="en">Privacy policy</a></p>
-    </div>
-    <div>
-      <div class="footer-title"><span data-lang="nl">Volg ons</span><span data-lang="en">Follow us</span></div>
-      <div class="social-links">
-        <a href="https://www.facebook.com/people/La-Griglia/61556588164795/" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a href="https://www.instagram.com/lagriglia.mechelen/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      </div>
-    </div>
-  </div>
-  <div class="footer-bottom"><span data-lang="nl">&copy; La Griglia Steak House. Alle rechten voorbehouden.</span><span data-lang="en">&copy; La Griglia Steak House. All rights reserved.</span></div>
-</footer>
+<div id="site-footer"></div>
+<script src="/assets/js/layout.js" defer></script>
 <script src="/assets/js/site.js" defer></script>
 </body>
 </html>

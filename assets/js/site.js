@@ -1,15 +1,6 @@
 (function () {
   document.documentElement.classList.add('js');
 
-  const menuBtn = document.querySelector('[data-mobile-menu]');
-  const nav = document.querySelector('[data-nav]');
-  if (menuBtn && nav) {
-    menuBtn.addEventListener('click', () => {
-      nav.classList.toggle('open');
-    });
-  }
-
-  const langButtons = document.querySelectorAll('[data-lang-btn]');
   function setLang(lang) {
     if (lang !== 'nl' && lang !== 'en') lang = 'nl';
     document.documentElement.lang = lang;
@@ -22,38 +13,68 @@
     document.querySelectorAll('[data-lang-label-nl][data-lang-label-en]').forEach((el) => {
       el.textContent = el.getAttribute(`data-lang-label-${lang}`);
     });
-    langButtons.forEach((btn) => {
+    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
       btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === lang);
     });
     try { localStorage.setItem('laGrigliaLang', lang); } catch (e) {}
   }
-  if (langButtons.length) {
-    langButtons.forEach((btn) => btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang-btn'))));
-    let saved = 'nl';
-    try { saved = localStorage.getItem('laGrigliaLang') || 'nl'; } catch (e) {}
-    setLang(saved);
+
+  function getSavedLang() {
+    try { return localStorage.getItem('laGrigliaLang') || 'nl'; } catch (e) {}
+    return 'nl';
   }
 
-  const revealItems = document.querySelectorAll('.reveal');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (revealItems.length) {
+  function initMobileMenu() {
+    const menuBtn = document.querySelector('[data-mobile-menu]');
+    const nav = document.querySelector('[data-nav]');
+    if (!menuBtn || !nav || menuBtn.dataset.mobileMenuReady === 'true') return;
+
+    menuBtn.dataset.mobileMenuReady = 'true';
+    menuBtn.addEventListener('click', () => {
+      nav.classList.toggle('open');
+    });
+  }
+
+  function initLanguageSwitch() {
+    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+      if (btn.dataset.langReady !== 'true') {
+        btn.dataset.langReady = 'true';
+        btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang-btn')));
+      }
+    });
+    setLang(getSavedLang());
+  }
+
+  function initRevealAnimations() {
+    const revealItems = document.querySelectorAll('.reveal:not([data-reveal-ready])');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!revealItems.length) return;
+
+    revealItems.forEach((el) => {
+      el.dataset.revealReady = 'true';
+    });
+
     if (reducedMotion || !('IntersectionObserver' in window)) {
       revealItems.forEach((el) => el.classList.add('is-visible'));
-    } else {
-      const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        });
-      }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
-
-      revealItems.forEach((el) => revealObserver.observe(el));
+      return;
     }
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+
+    revealItems.forEach((el) => revealObserver.observe(el));
   }
 
-  const reservationForm = document.querySelector('[data-reservation-form]');
-  if (reservationForm) {
+  function initReservationForm() {
+    const reservationForm = document.querySelector('[data-reservation-form]');
+    if (!reservationForm || reservationForm.dataset.reservationReady === 'true') return;
+
+    reservationForm.dataset.reservationReady = 'true';
     reservationForm.addEventListener('submit', function (event) {
       event.preventDefault();
 
@@ -90,4 +111,13 @@
       window.open(url, '_blank', 'noopener,noreferrer');
     });
   }
+
+  function initSite() {
+    initMobileMenu();
+    initLanguageSwitch();
+    initRevealAnimations();
+    initReservationForm();
+  }
+
+  document.addEventListener('layout:loaded', initSite, { once: true });
 })();
