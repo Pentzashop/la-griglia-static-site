@@ -1,0 +1,17 @@
+{
+  "name": "la-griglia-reservations",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reservation API and admin dashboard for La Griglia.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "dotenv": "^16.5.0",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1"
+  }
+}

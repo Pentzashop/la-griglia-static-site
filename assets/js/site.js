@@ -74,41 +74,117 @@
     const reservationForm = document.querySelector('[data-reservation-form]');
     if (!reservationForm || reservationForm.dataset.reservationReady === 'true') return;
 
+    const statusMessage = reservationForm.querySelector('[data-reservation-status]');
+    const submitButton = reservationForm.querySelector('button[type="submit"]');
+    const fallbackWhatsAppNumber = '38345233388';
+
+    function normalizeWhatsAppNumber(value) {
+      return String(value || '').replace(/\D/g, '');
+    }
+
+    function setReservationStatus(message) {
+      if (statusMessage) statusMessage.textContent = message;
+    }
+
+    function buildWhatsAppText(fields, reservationId) {
+      return [
+        'Nieuwe reserveringsaanvraag - La Griglia',
+        '',
+        `Reservering ID: ${reservationId || 'niet beschikbaar'}`,
+        `Naam: ${fields.name}`,
+        `Telefoon: ${fields.phone}`,
+        `Datum: ${fields.date}`,
+        `Tijd: ${fields.time}`,
+        `Aantal personen: ${fields.guests}`,
+        `Opmerking: ${fields.message || '-'}`
+      ].join('\n');
+    }
+
+    function openWhatsApp(number, text, reservedWindow) {
+      const safeNumber = normalizeWhatsAppNumber(number) || fallbackWhatsAppNumber;
+      const url = `https://wa.me/${safeNumber}?text=${encodeURIComponent(text)}`;
+
+      if (reservedWindow) {
+        reservedWindow.location.href = url;
+        return true;
+      }
+
+      return Boolean(window.open(url, '_blank', 'noopener,noreferrer'));
+    }
+
+    async function getWhatsAppNumber() {
+      try {
+        const response = await fetch('/api/config', { headers: { Accept: 'application/json' } });
+        if (!response.ok) throw new Error(`Config request failed: ${response.status}`);
+        const config = await response.json();
+        return normalizeWhatsAppNumber(config.whatsappNumber) || fallbackWhatsAppNumber;
+      } catch (error) {
+        console.warn('Using fallback WhatsApp number because config could not be loaded.', error);
+        return fallbackWhatsAppNumber;
+      }
+    }
+
     reservationForm.dataset.reservationReady = 'true';
-    reservationForm.addEventListener('submit', function (event) {
+    reservationForm.addEventListener('submit', async function (event) {
       event.preventDefault();
 
       const data = new FormData(reservationForm);
-      const name = (data.get('name') || '').trim();
-      const phone = (data.get('phone') || '').trim();
-      const date = (data.get('date') || '').trim();
-      const time = (data.get('time') || '').trim();
-      const guests = (data.get('guests') || '').trim();
-      const message = (data.get('message') || '').trim();
+      const fields = {
+        name: (data.get('name') || '').trim(),
+        phone: (data.get('phone') || '').trim(),
+        date: (data.get('date') || '').trim(),
+        time: (data.get('time') || '').trim(),
+        guests: (data.get('guests') || '').trim(),
+        message: (data.get('message') || '').trim()
+      };
 
       if (!reservationForm.reportValidity()) return;
 
-      // Replace with the restaurant's real WhatsApp mobile number in international format.
-      // Example Netherlands: 31612345678
-      const restaurantWhatsAppNumber = '31600000000';
+      const reservedWhatsAppWindow = window.open('about:blank', '_blank');
+      if (reservedWhatsAppWindow) reservedWhatsAppWindow.opener = null;
+      let reservationId = '';
+      let saved = false;
 
-      const text = [
-        'Nieuwe reserveringsaanvraag - La Griglia',
-        '',
-        `Naam: ${name}`,
-        `Telefoon: ${phone}`,
-        `Datum: ${date}`,
-        `Tijd: ${time}`,
-        `Aantal personen: ${guests}`,
-        message ? `Opmerking: ${message}` : ''
-      ].filter(Boolean).join('\n');
+      if (submitButton) submitButton.disabled = true;
+      setReservationStatus('Reservering wordt opgeslagen...');
 
-      if (window.plausible) {
-        window.plausible('WhatsApp Reservation Submit');
+      try {
+        const response = await fetch('/api/reservations', {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(fields)
+        });
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || `Reservation request failed: ${response.status}`);
+        }
+
+        reservationId = result.reservationId;
+        saved = true;
+        setReservationStatus(`Reservering opgeslagen. WhatsApp opent nu met aanvraag #${reservationId}.`);
+      } catch (error) {
+        console.error('Reservation API failed. Opening WhatsApp fallback without database confirmation.', error);
+        setReservationStatus('Opslaan is niet gelukt. WhatsApp opent alsnog zodat u de aanvraag kunt versturen.');
+      } finally {
+        if (submitButton) submitButton.disabled = false;
       }
 
-      const url = `https://wa.me/${restaurantWhatsAppNumber}?text=${encodeURIComponent(text)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+      const restaurantWhatsAppNumber = await getWhatsAppNumber();
+      const text = buildWhatsAppText(fields, reservationId);
+
+      if (window.plausible) {
+        window.plausible(saved ? 'Reservation Saved WhatsApp Submit' : 'Reservation Fallback WhatsApp Submit');
+      }
+
+      const opened = openWhatsApp(restaurantWhatsAppNumber, text, reservedWhatsAppWindow);
+      if (!opened) {
+        console.error('WhatsApp popup was blocked by the browser.');
+        setReservationStatus('WhatsApp kon niet automatisch openen. Controleer uw popup-instellingen en probeer opnieuw.');
+      }
     });
   }
 

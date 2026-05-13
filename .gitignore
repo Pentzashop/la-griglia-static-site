@@ -1,0 +1,8 @@
+node_modules/
+server/node_modules/
+server/data/*.sqlite
+server/data/*.sqlite-*
+.env
+server/.env
+Thumbs.db
+**/Thumbs.db
